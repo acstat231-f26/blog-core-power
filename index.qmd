@@ -8,7 +8,7 @@ author:
 abstract: "Our project focuses on analyzing the financial and textual disclosures of six major technology companies: Alphabet, Apple, Meta, Microsoft, Nvidia, and Tesla. We are examining their last four quarterly 10-Q filings to extract Research and Development (R&D) expenses and investigate how these expenses relate to changes in stock price. Additionally, we plan to conduct text analysis of the Management Discussion and Analysis (MD&A) section of each filing."
 ---
 # Introduction
-[INSERT INTRODUCTION HERE]
+For our blog project, we examined the significance of R&D investment in large, publicly traded technology companies. Namely, the Magnificent 7 companies: Amazon, Apple, Google, Meta, Microsoft, Nvidia, and Tesla. Research and development (R&D) is the investment a company makes to explore new product lines or services. It is often an indicator of a company’s strength in expanding its product line and operations, which directly relates to the company's financial and operational health. It can be inferred that a company with large R&D investments expects significant growth once the return on investment is realized. The stock price of a company is simply the price at which an investor is willing to buy or sell their shares, or ownership, of the company. If a company were to increase its investment in future product lines, it is reasonable to hypothesize that people would be willing to buy or sell their ownership of the company at a higher price because the company's perceived future value has increased. Thus, we would like to examine the correlation between R&D expenditures and stock price valuation to assess whether a company is perceived as more valuable, given changes in its R&D expenses between fiscal year quarters.
 
 # Methodology
 [INSERT METHODOLOGY HERE]
@@ -270,41 +270,6 @@ ggplotly(ts_visual, tooltip = "text")
 
 ```
 
-[SCATTERPLOT WRITE-UP]
-
-```{r}
-#| label: scatterplot
-#| warning: false
-
-# Student who worked on this section: Belyse
-
-#ggplot
-sp_visual <- ggplot(final_data_changes,
-            aes(x = change_RD, y = stock_change_pct, color = COMP)) +
-  geom_hline(yintercept = 0, color = "black") +
-  geom_vline(xintercept = 0, color = "black") +
-  geom_point(
-    size = 3,
-    alpha = 0.7,
-    aes(text = paste0(
-      "Company: ", COMP,
-      "\nChange in RD: $", change_RD,
-      "\nChange in stock price: ", round(stock_change_pct, 2), "%"
-    ))
-  ) +
-  labs(
-    title = "Change in R&D Expenses vs. Stock Price Reaction",
-    x = "Change in R&D Expenses ($)",
-    y = "Stock Price Change (%)",
-    color = "Company"
-  ) +
-
-  theme_minimal()
-
-ggplotly(sp_visual, tooltip = "text")
-
-```
-
 [DOT PLOT WRITE-UP]
 
 ```{r}
@@ -336,13 +301,48 @@ dp_visual <- ggplot(data = ten_Qs_dp
   geom_point(size = 3) + 
   labs(
     title = "R&D Expenses Across the 4 Quarters by Company",
-    y = "R&D Expense",
+    y = "R&D Expense ($ in millions)",
     color = "Company") +
   scale_color_paletteer_d("MetBrewer::Archambault") +
   theme_minimal() +
   theme(legend.position = "none")
 
 ggplotly(dp_visual, tooltip = "text")
+```
+
+[SCATTERPLOT WRITE-UP]
+
+```{r}
+#| label: scatterplot
+#| warning: false
+
+# Student who worked on this section: Belyse
+
+#ggplot
+sp_visual <- ggplot(final_data_changes,
+            aes(x = change_RD, y = stock_change_pct, color = COMP)) +
+  geom_hline(yintercept = 0, color = "black") +
+  geom_vline(xintercept = 0, color = "black") +
+  geom_point(
+    size = 3,
+    alpha = 0.7,
+    aes(text = paste0(
+      "Company: ", COMP,
+      "\nChange in RD: $", change_RD,
+      "\nChange in stock price: ", round(stock_change_pct, 2), "%"
+    ))
+  ) +
+  labs(
+    title = "Change in R&D Expenses vs. Stock Price Reaction",
+    x = "Change in R&D Expenses ($ in millions)",
+    y = "Stock Price Change (%)",
+    color = "Company"
+  ) +
+
+  theme_minimal()
+
+ggplotly(sp_visual, tooltip = "text")
+
 ```
 
 ### Tables
