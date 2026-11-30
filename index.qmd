@@ -387,6 +387,8 @@ microsoft_summary <- microsoft_stock |>
     "Mean" = mean(Close, na.rm = TRUE)
     , "Median"= median(Close, na.rm = TRUE)
     , "St. Dev." = sd(Close, na.rm = TRUE)
+    , "Max" = max(Close, na.rm = TRUE)
+    , "Min" = min(Close, na.rm = TRUE)
   ) |>
   mutate(Company = "Microsoft") |>
   relocate(Company)
@@ -396,6 +398,8 @@ alphabet_summary <- alphabet_stock |>
     "Mean" = mean(Close, na.rm = TRUE)
     , "Median"= median(Close, na.rm = TRUE)
     , "St. Dev." = sd(Close, na.rm = TRUE)
+    , "Max" = max(Close, na.rm = TRUE)
+    , "Min" = min(Close, na.rm = TRUE)    
   ) |>
   mutate(Company = "Alphabet (Google)") |>
   relocate(Company)
@@ -405,6 +409,8 @@ meta_summary <- meta_stock |>
     "Mean" = mean(Close, na.rm = TRUE)
     , "Median"= median(Close, na.rm = TRUE)
     , "St. Dev." = sd(Close, na.rm = TRUE)
+    , "Max" = max(Close, na.rm = TRUE)
+    , "Min" = min(Close, na.rm = TRUE)    
   ) |>
   mutate(Company = "Meta") |>
   relocate(Company)
@@ -414,6 +420,8 @@ nvidia_summary <- nvidia_stock |>
     "Mean" = mean(Close, na.rm = TRUE)
     , "Median"= median(Close, na.rm = TRUE)
     , "St. Dev." = sd(Close, na.rm = TRUE)
+    , "Max" = max(Close, na.rm = TRUE)
+    , "Min" = min(Close, na.rm = TRUE)    
   ) |>
   mutate(Company = "Nvidia") |>
   relocate(Company)
@@ -423,6 +431,8 @@ apple_summary <- apple_stock |>
     "Mean" = mean(Close, na.rm = TRUE)
     , "Median"= median(Close, na.rm = TRUE)
     , "St. Dev." = sd(Close, na.rm = TRUE)
+    , "Max" = max(Close, na.rm = TRUE)
+    , "Min" = min(Close, na.rm = TRUE)    
   ) |>
   mutate(Company = "Apple") |>
   relocate(Company)
@@ -432,6 +442,8 @@ tesla_summary <- tesla_stock |>
     "Mean" = mean(Close, na.rm = TRUE)
     , "Median"= median(Close, na.rm = TRUE)
     , "St. Dev." = sd(Close, na.rm = TRUE)
+    , "Max" = max(Close, na.rm = TRUE)
+    , "Min" = min(Close, na.rm = TRUE)    
   ) |>
   mutate(Company = "Tesla") |>
   relocate(Company)
@@ -458,7 +470,9 @@ microsoft_rd <- rd |>
   summarise(
     "Mean" = mean(RD, na.rm = TRUE)
     , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)    
+    , "St. Dev." = sd(RD, na.rm = TRUE)
+    , "Max" = max(RD, na.rm = TRUE)
+    , "Min" = min(RD, na.rm = TRUE)    
   ) |>
   mutate(Company = "Microsoft") |>
   relocate(Company)  
@@ -468,7 +482,9 @@ alphabet_rd <- rd |>
   summarise(
     "Mean" = mean(RD, na.rm = TRUE)
     , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)    
+    , "St. Dev." = sd(RD, na.rm = TRUE)   
+    , "Max" = max(RD, na.rm = TRUE)
+    , "Min" = min(RD, na.rm = TRUE)      
   ) |>
   mutate(Company = "Alphabet (Google)") |>
   relocate(Company)  
@@ -478,7 +494,9 @@ meta_rd <- rd |>
   summarise(
     "Mean" = mean(RD, na.rm = TRUE)
     , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)    
+    , "St. Dev." = sd(RD, na.rm = TRUE)  
+    , "Max" = max(RD, na.rm = TRUE)
+    , "Min" = min(RD, na.rm = TRUE)      
   ) |>
   mutate(Company = "Meta") |>
   relocate(Company)  
@@ -488,7 +506,9 @@ nvidia_rd <- rd |>
   summarise(
     "Mean" = mean(RD, na.rm = TRUE)
     , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)    
+    , "St. Dev." = sd(RD, na.rm = TRUE)   
+    , "Max" = max(RD, na.rm = TRUE)
+    , "Min" = min(RD, na.rm = TRUE)      
   ) |>
   mutate(Company = "Nvidia") |>
   relocate(Company)  
@@ -498,7 +518,9 @@ apple_rd <- rd |>
   summarise(
     "Mean" = mean(RD, na.rm = TRUE)
     , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)    
+    , "St. Dev." = sd(RD, na.rm = TRUE)  
+    , "Max" = max(RD, na.rm = TRUE)
+    , "Min" = min(RD, na.rm = TRUE)      
   ) |>
   mutate(Company = "Apple") |>
   relocate(Company)  
@@ -509,6 +531,8 @@ tesla_rd <- rd |>
     "Mean" = mean(RD, na.rm = TRUE)
     , "Median"= median(RD, na.rm = TRUE)
     , "St. Dev." = sd(RD, na.rm = TRUE)    
+    , "Max" = max(RD, na.rm = TRUE)
+    , "Min" = min(RD, na.rm = TRUE)      
   ) |>
   mutate(Company = "Tesla") |>
   relocate(Company)  
