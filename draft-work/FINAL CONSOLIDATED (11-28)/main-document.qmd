@@ -283,6 +283,7 @@ sp_visual <- ggplot(final_data_changes,
       "\nChange in stock price: ", round(stock_change_pct, 2), "%"
     ))
   ) +
+  scale_color_paletteer_d("MetBrewer::Archambault") +
   labs(
     title = "Change in R&D Expenses vs. Stock Price Reaction",
     x = "Change in R&D Expenses ($)",
