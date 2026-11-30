@@ -8,10 +8,31 @@ author:
 abstract: "Our project focuses on analyzing the financial and textual disclosures of six major technology companies: Alphabet, Apple, Meta, Microsoft, Nvidia, and Tesla. We are examining their last four quarterly 10-Q filings to extract Research and Development (R&D) expenses and investigate how these expenses relate to changes in stock price. Additionally, we plan to conduct text analysis of the Management Discussion and Analysis (MD&A) section of each filing."
 ---
 # Introduction
-[INSERT INTRODUCTION HERE]
+For our blog project, we examined the significance of Research & Development (R&D) investment in large, publicly traded technology companies. Namely, the Magnificent 7 companies: Amazon, Apple, Google, Meta, Microsoft, Nvidia, and Tesla. Research and development (R&D) is the investment a company makes to explore new product lines or services. It is often an indicator of a company’s strength in expanding its product line and operations, which directly relates to the company's financial and operational health. It can be inferred that a company with large R&D investments expects significant growth once the return on investment is realized. The stock price of a company is simply the price at which an investor is willing to buy or sell their shares, or ownership, of the company. If a company were to increase its investment in future product lines, it is reasonable to hypothesize that people would be willing to buy or sell their ownership of the company at a higher price because the company's perceived future value has increased. Thus, we would like to examine the correlation between R&D expenditures and stock price valuation to assess whether a company is perceived as more valuable given changes in its R&D expenses across fiscal quarters. In addition to that, given the recent AI investment boom, we also would like to do some text analysis on recent 10-Q reports’ Management Discussion & Analysis (MD&A) sections to gauge the items of relevance for each company.
+
+# Data
+
+We chose to analyze only the most recent four 10-Q reports for the Magnificent 7 companies (excluding Amazon). Because 10-Q reports provide regular snapshots into a company’s operational and financial health, they were ideal sources of R&D metrics and MD&A text for our project. We decided on a timeframe of the last four reported 10-Qs so that we had a relevant, feasible, and informative dataset reflecting current metrics and trends. The goods and services that each of these companies produce vary widely, but all companies can be inferred to invest significantly in capital and research for the purpose of innovation and competition in their respective markets as leading institutions of Big Tech. Our project combines the quarterly financial information obtained from these 10-Q reports with daily stock price data for the Magnificent 7 companies. The financial dataset was scraped from the SEC web pages for each company and it contains each company's reported research and development (R&D) expenses, reporting dates, and filing dates.
+
+We also used the quantmod package to import daily stock prices for each company from yahoo. Since the fiscal year for each company varies and thus the quarterly dates are different, we made a standardized time frame that captures every single 10-Q from all companies - March 2025 to November 2026.
+
+The seven tech companies include Amazon, Apple, Google, Meta, Microsoft, Nvidia, and Tesla. However, because Amazon does not report a separate R&D expense line, we removed it from the observation and analysed the remaining six tech companies across four quarterly reporting periods. The two datasets are combined using company identifiers and dates to examine changes in R&D expenditures and stock price movements surrounding quarterly financial disclosures.
+
+# Data Preparation
+
+Prior to analysis, company identifiers such as MSFT, TSLA, NVDA, META, GOOG and AAPL were standardized across the two datasets to allow observations to be matched correctly. The quarterly financial dataset and stock price dataset were then joined using the corresponding company ticker symbols.
+
+Reporting dates (REP-D) were used to organize financial observations chronologically and identify consecutive quarterly observations, while filing dates (FIL-D) were used to align the financial disclosures with stock market data. This distinction is important because the reporting date indicates the period covered by the financial statements, whereas the filing date indicates when the information was publicly disclosed.
+
 
 # Methodology
-[INSERT METHODOLOGY HERE]
+
+To achieve our goal, we conducted several analyses and created numerous visualizations. Our analysis can be broadly separated into two parts.
+
+For the first part, we scraped the R&D line from each company's report and created visualizations and tables from the data. First, we created an interactive time series visualizing each company’s stock price movement over a certain time horizon and labeled the days for which there was a report published. Then, we created a simple dot plot visualizing the ballpark R&D expense level for each company. Then, we created a broader, indicative scatterplot comparing the change in the R&D price level with the day-of stock price change on the day the report is published. 
+
+For the second part, we scraped the management discussion and analysis section (Item 2) for each earnings report. We conducted both sentiment analysis and created a TF-IDF visualization. We wanted to see whether there was any correlation between report sentiment and the R&D price level for that quarter. We also identified the most relevant words in each company’s reports relative to the other companies in the Magnificent 7 to qualitatively assess which keywords differentiated each company and proved most critical over the timeframe analyzed.
+
 ```{r}
 #| label: setup
 #| include: false
@@ -270,41 +291,6 @@ ggplotly(ts_visual, tooltip = "text")
 
 ```
 
-[SCATTERPLOT WRITE-UP]
-
-```{r}
-#| label: scatterplot
-#| warning: false
-
-# Student who worked on this section: Belyse
-
-#ggplot
-sp_visual <- ggplot(final_data_changes,
-            aes(x = change_RD, y = stock_change_pct, color = COMP)) +
-  geom_hline(yintercept = 0, color = "black") +
-  geom_vline(xintercept = 0, color = "black") +
-  geom_point(
-    size = 3,
-    alpha = 0.7,
-    aes(text = paste0(
-      "Company: ", COMP,
-      "\nChange in RD: $", change_RD,
-      "\nChange in stock price: ", round(stock_change_pct, 2), "%"
-    ))
-  ) +
-  labs(
-    title = "Change in R&D Expenses vs. Stock Price Reaction",
-    x = "Change in R&D Expenses ($)",
-    y = "Stock Price Change (%)",
-    color = "Company"
-  ) +
-
-  theme_minimal()
-
-ggplotly(sp_visual, tooltip = "text")
-
-```
-
 [DOT PLOT WRITE-UP]
 
 ```{r}
@@ -336,13 +322,48 @@ dp_visual <- ggplot(data = ten_Qs_dp
   geom_point(size = 3) + 
   labs(
     title = "R&D Expenses Across the 4 Quarters by Company",
-    y = "R&D Expense",
+    y = "R&D Expense ($ in millions)",
     color = "Company") +
   scale_color_paletteer_d("MetBrewer::Archambault") +
   theme_minimal() +
   theme(legend.position = "none")
 
 ggplotly(dp_visual, tooltip = "text")
+```
+
+[SCATTERPLOT WRITE-UP]
+
+```{r}
+#| label: scatterplot
+#| warning: false
+
+# Student who worked on this section: Belyse
+
+#ggplot
+sp_visual <- ggplot(final_data_changes,
+            aes(x = change_RD, y = stock_change_pct, color = COMP)) +
+  geom_hline(yintercept = 0, color = "black") +
+  geom_vline(xintercept = 0, color = "black") +
+  geom_point(
+    size = 3,
+    alpha = 0.7,
+    aes(text = paste0(
+      "Company: ", COMP,
+      "\nChange in RD: $", change_RD,
+      "\nChange in stock price: ", round(stock_change_pct, 2), "%"
+    ))
+  ) +
+  labs(
+    title = "Change in R&D Expenses vs. Stock Price Reaction",
+    x = "Change in R&D Expenses ($ in millions)",
+    y = "Stock Price Change (%)",
+    color = "Company"
+  ) +
+
+  theme_minimal()
+
+ggplotly(sp_visual, tooltip = "text")
+
 ```
 
 ### Tables
