@@ -197,7 +197,7 @@ ten_Qs_text_wrangled_final <- ten_Qs_text_wrangled |>
 
 ## Part 1. Looking at the Numbers
 
-[INSERT TIME-SERIES WRITE-UP]
+We include a faceted graph showing the stock time series for the six companies we want to examine over the period 2025-03-01 to 2026-11-01. This encapsulates all the 10-Q reports we want to analyze. Hovering over the line indicates the end-of-day stock price for that company, and hovering over a point on a report day will display the report date and R&D expense for that report. Broadly speaking, there is no uniform pattern observable in the absolute price values, so we opted to conduct deeper analysis next. 
 
 ```{r}
 #| label: time-series
@@ -291,7 +291,7 @@ ggplotly(ts_visual, tooltip = "text")
 
 ```
 
-[DOT PLOT WRITE-UP]
+For our dot plot, we found that R&D expenses seemed to follow a consistent pattern, with each company’s points concentrated around a certain range with little vertical space between each point. This delineates a clear ranking of expense magnitude by company on the plot, signifying low variability in expense values across our dataset. Within this ranking, Meta had approximately the highest R&D expense values, while Tesla had the lowest. On the other hand, Meta and Google had the highest level of variability with their points, being the two most spread out vertically, while Tesla and Microsoft had the lowest variability. 
 
 ```{r}
 #| label: dot-plot 
@@ -331,7 +331,7 @@ dp_visual <- ggplot(data = ten_Qs_dp
 ggplotly(dp_visual, tooltip = "text")
 ```
 
-[SCATTERPLOT WRITE-UP]
+Our scatterplot gives us some critical insights. Firstly, we can see that almost all changes in R&D were positive, with a majority of the points occupying the right ⅔ of the plot, signifying increases in R&D between quarters. From this, we can infer that in the last four quarters, there’s generally been heavy investment in R&D across all six companies. However, with the plot showing an approximately equal distribution of points on both sides of the x-axis, we can also infer that there was no uniform vertical trend that can be detected for changes in stock price after 10-Q filings. Moreover, and perhaps most importantly, there does not seem to be a correlation between the two variables. Looking at our scatterplot more broadly, we can already see that it takes an irregular form, with points scattered randomly without showing any visible positive or negative pattern. Even when we dissect the scatterplot by company, while Google and Tesla show somewhat of a directional trend between the variables (positive and negative, respectively), the rest of our companies show no notable or consistent relationship. Thus, with four out of six companies in our dataset showing no correlation, we conclude that there are no overarching relationships or patterns that can be inferred between change in R&D expense and change in stock price. 
 
 ```{r}
 #| label: scatterplot
@@ -368,7 +368,7 @@ ggplotly(sp_visual, tooltip = "text")
 
 ### Tables
 
-[TABLES WRITE-UP]
+We include two summary statistics tables from our scraping and wrangling work. There is significant variation in the price level and volatility of the stock price for each company across our time frame. The R&D expenses table also indicates low variability, along with different levels of R&D expense for each company, which is broadly similar to what we mentioned previously for our dot plot.
 
 ```{r}
 #| label: summary-statistics-table-wrangling
@@ -575,8 +575,20 @@ rd_summary |> kable(digits = 2
 ## Part 2. Looking at the Text
 
 ### Sentiment Analysis
+We conducted our sentiment analysis on each 10-Q’s MD&A section - qualitative textual data (which discusses the company’s operational results), business outlooks, economic conditions, industry trends, etc. for the quarter. We present our findings on two separate levels - by company (the average sentiment score across each company’s four 10-Qs) and by 10-Q (each report’s sentiment score).
 
-[SENTIMENT ANALYSIS WRITE-UP]
+First, our sentiment analysis by company shows, interestingly, that five out of six companies had positive sentiment scores - the exception being Apple. This suggests that the companies in our dataset have generally expressed positive, optimistic sentiments during the past year in their MD&A section. Moreover, our table also shows that besides being majority positive, all of our calculated sentiment scores had lower magnitudes, with none surpassing -1 or 1. This, in turn, indicates that while most of the MD&A text across our dataset contained positive sentiments, they might’ve been expressed moderately.
+
+Second, we plotted each 10-Q’s individual sentiment score against their reported R&D expense to see if there were any observable correlations or trends. From the scatterplot, we can see that there’s low variability in both R&D expense and sentiment score across the four 10-Qs for each company, leading to a clustering effect by company on the plot. Looking at the broader plot, there is no company-agnostic, overarching relationship between the two variables; the points resemble a curved shape, with no indications of a correlation. However, certain patterns can be detected once we break it down by company:
+Apple: No notable or significant relationship 
+Google: A negative correlation between sentiment score and R&D expense (besides a notable outlier)
+Meta: A negative correlation between sentiment score and R&D expense (besides a notable outlier)
+Microsoft: A positive correlation between sentiment score and R&D expense
+Nvidia: A negative correlation between sentiment score and R&D expense
+Tesla: A positive correlation between sentiment score and R&D expense
+
+Thus, although there is no uniform consensus on the direction of the relationship, it seems like there has indeed often existed a correlation between sentiment score and R&D expense across the four 10-Qs; the direction just depends on the company. 
+
 
 ```{r}
 #| label: sentiment-analysis
@@ -648,7 +660,7 @@ ggplotly(text_scatterplot)
 
 ### Td-idf Analysis
 
-[TD-IDF WRITE-UP]
+In addition to a focus on sentiment, we also conducted a TD-IDF analysis, sorted by the words that appear in aggregate across all of each company’s 10-Q reports, which indexes the most relevant words for each company relative to the rest of the companies’ reports. While there are some nonsensical results in the word cloud, for example, one of Apple’s most relevant words is “asu,” there are others that are more informative, such as “iphone,” “ipad,” and interestingly, “japan” in Apple’s word cloud. The size of the word cloud can be toggled to view the whole dataset. 
 
 ```{r, out.width="100%"}
 #| label: word-cloud-td-idf
@@ -662,235 +674,17 @@ include_app("https://alxu-27.shinyapps.io/blog-proj-shny/", height = "800px")
 
 # Limitations
 
-[LIMITATIONS PARAGRAPH]
+We would like to discuss some of the limitations of our findings and conclusions. In regards to our text analysis, we were constrained by certain computational limitations. Specifically, we acknowledge that we are working with the AFINN lexicon, a pre-programmed lexicon that doesn’t have the ability to evaluate words based on their contextual connotations. Thus, we recognize that the numeric sentiment scores given to each document’s MD&A text may not be completely informative. Given more advanced computational resources, we would’ve liked to utilize other sentiment analysis methods that may have greater ability to process text contextually and insightfully. 
+
+Moreover, our project worked with a very specific set of parameters - namely, R&D expense and stock price of Magnificent 7 companies (excluding Amazon) from 10-Qs between 2025 and 2026 - which undermines the applicability of our results. Because we looked at 10-Qs between such a specific and narrow time frame, our dataset’s R&D expenses and stock prices are likely hyper-specific to the economic conditions, major global trends, and operational outcomes of the last year and a half. This is especially true for our dataset’s stock prices, as stock prices are extremely volatile and inherently sensitive to changes in the financial, economic, and political atmosphere. Thus, our results may not even be applicable to the same set of companies in a year from now, or in the past. Furthermore, we are working with a very specific set of companies - the Magnificent 7 (excluding Amazon), composed of companies at the center of the American tech market. Given their scale, resources, and business operations, the Magnificent 7 are not a representative sample for the rest of the American financial ecosystem. Consequently, the findings from our project likely cannot be uniformly applied to other companies, even those in the tech landscape. 
+
+With all this in mind, we would’ve liked to possibly look at a longer time frame (more 10-Qs), a broader set of companies, and other 10-Q variables (ex. operating expenses, CapEx, etc.) if given more time. However, given the constraints and parameters of our project, the limitations discussed above should be kept in mind when examining our findings and conclusions. 
 
 # Conclusion
 
-[CONCLUSION PARAGRAPH]
+Closing out, we largely found no uniform correlation between changes in stock price and the printed R&D line across company reports. Different factors may affect a company’s stock price volatility in different ways, and simply looking at one line in its report is not enough information to determine a hard causal relationship. At the end of the day, context is a very important thing, which is why we leaned into doing text analysis for each of the companies through sentiment and TD-IDF analysis compared to the other techniques that we learned this semester. It is notable that there indeed was a correlation between sentiment and R&D expense for five out of the six companies that we looked at, although their direction depended on the company. This is something worth digging into in further research. In the future, it would also be helpful to broaden the scope of analysis by looking at different line items and recent news prints. 
 
+With AI advancing and accelerating human efficiency, scrutiny of the companies that hold much of the monetary power in investing in technology is important. There has been much recent discussion regarding the Big Tech companies, an example being Nvidia’s recent stock price crash due to negative media coverage. While many people are not directly invested in companies like Nvidia or Tesla, their investment vehicles (such as retirement funds or personal portfolios) may hold large portions of their shares in these companies. Thus, the performance of these companies is something worth scrutinizing closely. Although we found no overarching relationship between the perceived value of a company and its level of investment in R&D, the broader questions that this project seeks to answer regarding company market performance, business investment, and returns on said investments remain important.
 
-
-# Getting started
-
-This is an example of a Quarto website. All the [Quarto markdown features](https://quarto.org/docs/authoring/markdown-basics.html) we learned for formatting text, adding headings and subheadings, adding code and output, adding labels and captions and whatnot work as usual. 
-
-
-## Website project structure
-
-
-The website project folder/repo will contain the following files, at a minimum:
-
-* `_quarto.yml`: A configuration file that controls the YAML content, similar to what we typically see at the top of our qmd files. 
-
-  Use this file to add or remove additional subpages, change the overall website title, customize the [navigation bar contents and layout](https://quarto.org/docs/websites/website-navigation.html), change the [website theme](https://quarto.org/docs/output-formats/html-themes.html), and set any other default formatting options such as code chunk options.
-
-* `index.qmd`: This is the landing page of your website. This file must be called *index.qmd* and must be located in the root directory of the project.
-
-  Use this page, at a minimum, to introduce your project. From there you can either fully include the contents of the project or use additional qmd files to create subpages of your website (perhaps explaining the structure of the website to the user on this landing page).
-
-* `bib` folder: Contains the bibliography file, which you should edit to include your resources, and a *.csl* file that tells Quarto how to format in-text citations and the bibliography list according to the American Statistical Association citation style. 
-
-* `docs` folder: The rendered content of the website will be located here.
-
-* `styles.css`: This file is currently empty, but if you want to modify or replace the default theme, do so here using CSS. Students in the past have used custom color palettes or custom fonts, for example.
-
-* Additional qmd files: If you want to add subpages with their own content, create new qmd files in your root directory to do so, being sure to include them in the list of contents in your `_quarto.yml` file. 
-
-### Other recommended content:
-
-Similar to the Shiny project, you will need to organize your wrangling scripts and data. You may also have other images or figures saved for displaying in your blog that will also need to be organized. Here are recommendations for organization.
-
-* `scripts`: Store wrangling scripts in their own folder
-
-* `data`: Store datasets in their own folder, being sure to separate raw data from clean/processed data. You can do this in one of two ways: two separate data folders in the root directory (e.g., `raw-data` and `data`) or two subfolders of a single `data` folder (subfolders called, for example, `raw`, `processed`).
-
-* `images`: Organize saved images or figures together in their own folder. Make sure you keep track of the source of the images or figures and credit the sources in some way in your page (include source in caption and/or link image to source)
-
-## Workflow
-
-1. Edit contents of any files. Each new qmd file is a self-contained environment, so you will need to load any necessary packages and datasets for rendering that particular file at the top of that file.
-
-2. After updating a qmd file, **Render** the qmd file. Note that the rendered files (.html etc) are in the `docs` folder. Keep them there!
-
-3. Commit changes to website and PUSH to publish those changes. 
-
-
-# Citations, cross-referencing, and linking between pages
-
-## Cross-referencing
-
-You should use code chunk labels and in-text [cross-references for figures and tables](https://quarto.org/docs/authoring/cross-references.html#computations) (see the *Knitr* examples at the link). 
-
-Quarto additionally provides similar syntax for [creating labels for and cross-referencing equations](https://quarto.org/docs/authoring/cross-references.html#equations), [creating labels for and cross-referencing sections](https://quarto.org/docs/authoring/cross-references.html#sections), and using code chunk options of the form `lst-label: lst-your-listing-label` and `lst-cap: Code chunk caption` to be able to cross-reference displayed code chunks (or "listings") using the syntax `@lst-your-listing-label` within the text. 
-
-These are not required for this project but are good practice.
-
-
-## Creating and linking to subpages
-
-You can create subpages by simply creating new qmd files. Any subpage you want to include on the website should be added to the website navigation list in the `_quarto.yml` file. 
-
-You can [link to another page on the website](another-page.qmd) by using just the filepath to the corresponding qmd file. You can also [link directly to a section of a subpage](yet-another-page.qmd#sec-note). 
-
-
-## Creating the bibliography
-
-One of the new challenges of Quarto, relative to a Word or Google doc, is learning how to build a bibliography and use the specified citation keys to write in-text citations.
-
-All items you plan to cite should be added to the `library.bib` bibliography file, which *you can open from within RStudio and edit just like any other text file*. You should use standard bibtex syntax for each entry, following the examples provided. If the resource you are using doesn't already provide a way to generate a bibtex entry, I recommend using [zoterobib](https://zbib.org) to generate the appropriate syntax (must change the Bibliography style to "BibTeX generic citation style"). The entries currently in `library.bib` are intended to provide syntax examples that capture the range of entries you are most likely to use. **You will need to delete and replace the contents of `library.bib` with your own citation entries.**
-
-::: {.callout-note}
-The examples in `library.bib` are nicely formatted so you can read and follow the patterns, but formatting and order of the `library.bib` file doesn't actually matter and will not be assessed. Just be sure the citations are as complete as possible (authors, titles, dates, urls, dois, etc.).
-:::
-
-```markdown
-@book{hadley2016,
-  author = {Hadley, Wickham}, 
-  title = {ggplot2: Elegant Graphics for Data Analysis}, 
-  url  = {https://ggplot2-book.org},
-  publisher = {Springer},
-  address = {New York, NY},
-  type = {Online book},
-  year = {2016},
-  edition = {3}
-}
-```
-
-
-## Creating in-text citations
-
-Items you cite in the text will be automatically added to a list of References at the bottom of the corresponding page. To cite a reference in the text, use the corresponding *citation key* (the first item in each bibtex entry---it shouldn't have any spaces or special characters) and format the citation using the appropriate [quarto format for in-text citations](https://quarto.org/docs/authoring/citations.html#sec-citations). This is similar to how we cross-reference tables and figures from code chunk labels. For example, the syntax 
-
-```
-@hadley2016 provides excellent examples of customizing our visualizations using **ggplot2**.
-``` 
-
-produces the following text:
-
-> @hadley2016 provides excellent examples of customizing our visualizations using **ggplot2**.
-
-And the corresponding reference is listed in full at the bottom of this page. 
-
-
-# Quarto website features
-
-
-Below I demonstrate examples for customizing aspects of your webpage. In the `_quarto.yml` file you'll see additional links and information about customizing the website further. 
-
-::: {.callout-warning}
-Focus on completing the blog content first! You can play with features and customization *after* you're happy with the contents of the blog.
-:::
-
-
-## Including images or gifs
-
-I would strongly recommend  using **knitr**'s `include_graphics()` functions within code chunks to include images or gifs within your blog. This makes it easier to modify figures, add captions and links, and visually find the code for figures quickly if you need to modify something about the output. There is also [markdown syntax to display or embed images](https://quarto.org/docs/authoring/figures.html), but I would typically not recommend it.
-
-```{r}
-#| fig-cap: "Image courtesy of giphy.com"
-#| fig-align: center
-#| out-width: 100%
-#| fig-link: "https://giphy.com/gifs/insecurehbo-3og0IT6sIWd1eh7bJm"
-
-include_graphics("https://i.giphy.com/3og0IT6sIWd1eh7bJm.webp")
-```
-
-Either approach will take either a filepath to a stored file or a URL to an image or gif. Width can be specified as a percentage of the width of the page (0% to 100%; my preferred approach) or as a fixed number of units (e.g. 400px, 3in, 10cm). 
-
-I can't imagine a scenario where students should or would include videos within their blog, but Quarto provides [guidance on embedding videos](https://quarto.org/docs/authoring/videos.html), as well.
-
-::: {.callout-note}
-The first figure of your blog will be used as the display image on our course's landing page!
-:::
-
-
-
-## Panel tabsets
-
-Use the following format to add information or tables or visualizations in [tabset panels](https://quarto.org/docs/interactive/layout.html#tabset-panel).
-
-::: {.panel-tabset}
-
-### Tab 1
-
-Some information in one tab 
-
-
-### Tab 2
-
-Some information in a different tab
-
-:::
-
-## Panel layouts for content
-
-Use the following format to have more control over the [panel layout](https://quarto.org/docs/authoring/figures.html#complex-layouts) of various components. 
-
-The syntax "[ [1], [1,1] ]" indicates that we have three pieces of content that we want to spread across two rows. The first piece of content will be in its own row, and then the next two components will be split across two columns of equal width in a second row. 
-
-
-::: {layout="[ [1], [1,1] ]"}
-
-### Row 1 with only one output
-
-Some content
-
-
-### First column of row 2
-
-Some other content
-
-### Second column of row 2
-
-Some additional content.
-
-:::
-
-The values provided within each row specify the relative widths of the content within that row. For example "[1,2,1]" would create a row with 3 columns where the first and third columns are the same width and the middle column is twice as wide.
-
-
-## Layouts for tables and visualizations produced by code chunks
-
-For details on how to layout subfigures from multiple graphs produced by the same code chunk, see the examples in the **Knitr** tabs of the sections on [figure layouts, subcaptions, and custom layouts](https://quarto.org/docs/authoring/figures.html#layout).
-
-The same syntax shown across the linked examples can be used to create subtables by replacing `fig-cap` and `fig-subcap` with `tbl-cap` and `tbl-subcap`. 
-
-Two examples in @tbl-layout and @fig-layout below are borrowed and slightly modified from the linked sections. 
-
-```{r}
-#| label: tbl-layout
-#| tbl-cap: "Two tables side-by-side"
-#| tbl-subcap: 
-#|   - "First three rows of cars dataset"
-#|   - "First three rows of pressure dataset"
-#| layout-ncol: 2
-
-cars |> 
-  slice(1:3) |> 
-  kable()
-
-pressure |> 
-  slice(1:3) |> 
-  kable()
-```
-
-
-```{r}
-#| label: fig-layout
-#| fig-cap: "Three figures in a complex layout"
-#| fig-subcap: 
-#|   - "cars"
-#|   - "pressure"
-#|   - "mtcars"
-#| layout: [[4, -1, 4], [1]] 
-
-ggplot(cars, aes(speed, dist)) +
-  geom_point()
-
-ggplot(pressure, aes(temperature, pressure)) +
-  geom_point()
-
-ggplot(mtcars, aes(hp, mpg)) +
-  geom_point()
-```
+This blog was a challenge to both our coding abilities and analytical skills. We applied many of the skills that we learned this semester, and it was an overall fun and fulfilling project. Going forward, we would like to cover some of our limitations discussed in the previous section. 
 
