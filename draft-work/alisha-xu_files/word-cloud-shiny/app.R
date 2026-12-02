@@ -43,7 +43,7 @@ ui <- fluidPage(
     
     # Show Word Cloud
     mainPanel(
-      plotOutput("plot", width = "600px", height = "600px")
+      plotOutput("plot", width = "600px", height = "500px")
     )
   )
 )

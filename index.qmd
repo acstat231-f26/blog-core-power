@@ -675,7 +675,7 @@ In addition to a focus on sentiment, we also conducted a TD-IDF analysis, sorted
 
 # Shiny app showing interactive wordcloud display for top tf-idf words in MD&A 
 # text by company
-include_app("https://alxu-27.shinyapps.io/blog-proj-shny/", height = "800px")
+include_app("https://alxu-27.shinyapps.io/blog-proj-shny/", height = "600px")
 
 ```
 
