@@ -385,67 +385,61 @@ We include two summary statistics tables from our scraping and wrangling work. T
 # First, summarize the stats for each company's stock price
 microsoft_summary <- microsoft_stock |>
   summarise(
-    "Mean" = mean(Close, na.rm = TRUE)
-    , "Median"= median(Close, na.rm = TRUE)
-    , "St. Dev." = sd(Close, na.rm = TRUE)
-    , "Max" = max(Close, na.rm = TRUE)
-    , "Min" = min(Close, na.rm = TRUE)
-  ) |>
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
   mutate(Company = "Microsoft") |>
   relocate(Company)
 
 alphabet_summary <- alphabet_stock |>
   summarise(
-    "Mean" = mean(Close, na.rm = TRUE)
-    , "Median"= median(Close, na.rm = TRUE)
-    , "St. Dev." = sd(Close, na.rm = TRUE)
-    , "Max" = max(Close, na.rm = TRUE)
-    , "Min" = min(Close, na.rm = TRUE)    
-  ) |>
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
   mutate(Company = "Alphabet (Google)") |>
   relocate(Company)
 
 meta_summary <- meta_stock |>
   summarise(
-    "Mean" = mean(Close, na.rm = TRUE)
-    , "Median"= median(Close, na.rm = TRUE)
-    , "St. Dev." = sd(Close, na.rm = TRUE)
-    , "Max" = max(Close, na.rm = TRUE)
-    , "Min" = min(Close, na.rm = TRUE)    
-  ) |>
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
   mutate(Company = "Meta") |>
   relocate(Company)
 
 nvidia_summary <- nvidia_stock |>
   summarise(
-    "Mean" = mean(Close, na.rm = TRUE)
-    , "Median"= median(Close, na.rm = TRUE)
-    , "St. Dev." = sd(Close, na.rm = TRUE)
-    , "Max" = max(Close, na.rm = TRUE)
-    , "Min" = min(Close, na.rm = TRUE)    
-  ) |>
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
   mutate(Company = "Nvidia") |>
   relocate(Company)
 
 apple_summary <- apple_stock |>
   summarise(
-    "Mean" = mean(Close, na.rm = TRUE)
-    , "Median"= median(Close, na.rm = TRUE)
-    , "St. Dev." = sd(Close, na.rm = TRUE)
-    , "Max" = max(Close, na.rm = TRUE)
-    , "Min" = min(Close, na.rm = TRUE)    
-  ) |>
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
   mutate(Company = "Apple") |>
   relocate(Company)
 
 tesla_summary <- tesla_stock |>
   summarise(
-    "Mean" = mean(Close, na.rm = TRUE)
-    , "Median"= median(Close, na.rm = TRUE)
-    , "St. Dev." = sd(Close, na.rm = TRUE)
-    , "Max" = max(Close, na.rm = TRUE)
-    , "Min" = min(Close, na.rm = TRUE)    
-  ) |>
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
   mutate(Company = "Tesla") |>
   relocate(Company)
 
@@ -455,7 +449,8 @@ stock_summary <- microsoft_summary |>
   full_join(meta_summary) |>
   full_join(nvidia_summary) |>
   full_join(apple_summary) |>
-  full_join(tesla_summary)
+  full_join(tesla_summary) |>
+  arrange(Company)
 
 # ------------------------------------------------------------------------------
 # This code is for creating the summary statistics table for company r&d
@@ -469,72 +464,66 @@ rd <- read.csv("data/scraped-10qs.csv")
 microsoft_rd <- rd |>
   filter(COMP == "Microsoft") |>
   summarise(
-    "Mean" = mean(RD, na.rm = TRUE)
-    , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)
-    , "Max" = max(RD, na.rm = TRUE)
-    , "Min" = min(RD, na.rm = TRUE)    
-  ) |>
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
   mutate(Company = "Microsoft") |>
   relocate(Company)  
 
 alphabet_rd <- rd |>
   filter(COMP == "Google") |>
   summarise(
-    "Mean" = mean(RD, na.rm = TRUE)
-    , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)   
-    , "Max" = max(RD, na.rm = TRUE)
-    , "Min" = min(RD, na.rm = TRUE)      
-  ) |>
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
   mutate(Company = "Alphabet (Google)") |>
   relocate(Company)  
 
 meta_rd <- rd |>
   filter(COMP == "Meta") |>
   summarise(
-    "Mean" = mean(RD, na.rm = TRUE)
-    , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)  
-    , "Max" = max(RD, na.rm = TRUE)
-    , "Min" = min(RD, na.rm = TRUE)      
-  ) |>
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
   mutate(Company = "Meta") |>
   relocate(Company)  
 
 nvidia_rd <- rd |>
   filter(COMP == "Nvidia") |>
   summarise(
-    "Mean" = mean(RD, na.rm = TRUE)
-    , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)   
-    , "Max" = max(RD, na.rm = TRUE)
-    , "Min" = min(RD, na.rm = TRUE)      
-  ) |>
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
   mutate(Company = "Nvidia") |>
   relocate(Company)  
 
 apple_rd <- rd |>
   filter(COMP == "Apple") |>
   summarise(
-    "Mean" = mean(RD, na.rm = TRUE)
-    , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)  
-    , "Max" = max(RD, na.rm = TRUE)
-    , "Min" = min(RD, na.rm = TRUE)      
-  ) |>
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
   mutate(Company = "Apple") |>
   relocate(Company)  
 
 tesla_rd <- rd |>
   filter(COMP == "Tesla") |>
   summarise(
-    "Mean" = mean(RD, na.rm = TRUE)
-    , "Median"= median(RD, na.rm = TRUE)
-    , "St. Dev." = sd(RD, na.rm = TRUE)    
-    , "Max" = max(RD, na.rm = TRUE)
-    , "Min" = min(RD, na.rm = TRUE)      
-  ) |>
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
   mutate(Company = "Tesla") |>
   relocate(Company)  
 
@@ -544,7 +533,8 @@ rd_summary <- microsoft_rd |>
   full_join(meta_rd) |>
   full_join(nvidia_rd) |>
   full_join(apple_rd) |>
-  full_join(tesla_rd)
+  full_join(tesla_rd) |>
+  arrange(Company)
 
 ```
 
