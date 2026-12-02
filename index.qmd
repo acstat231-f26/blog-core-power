@@ -121,7 +121,7 @@ text_labels <- named_ten_Qs |>
 
 # Convert dates to Date format
 dated_ten_Qs <- scraped_ten_Qs |>
-  mutate(`FIL-D` = as.Date(`FIL-D`))|>
+  mutate(`FIL-D` = as.Date(`FIL-D`)) |>
   mutate(COMP = recode(COMP,
     "Microsoft" = "MSFT",
     "Google" = "GOOG",
@@ -231,7 +231,12 @@ for (i in companies) {
   assign(paste0(i, "_all_days"), df)
 }
 
-stock_price_joined <- bind_rows(microsoft_all_days, alphabet_all_days, meta_all_days, apple_all_days, nvidia_all_days, tesla_all_days)
+# Creating a new stock_price_joined dataset that includes stock price data 
+# for Saturdays (closing price from previous Friday), when AAPL and NVDA 
+# report their 10-Q
+stock_price_joined <- bind_rows(microsoft_all_days, alphabet_all_days, 
+                                meta_all_days, apple_all_days, nvidia_all_days, 
+                                tesla_all_days)
 
 # Editing this variable to include closing price
 text_labels <- named_ten_Qs |>
@@ -294,7 +299,6 @@ ts_visual <- ggplot(data=stock_price_joined
 ggplotly(ts_visual, tooltip = "text")
 
 ```
-
 For our dot plot, we found that R&D expenses seemed to follow a consistent pattern, with each company’s points concentrated around a certain range with little vertical space between each point. This delineates a clear ranking of expense magnitude by company on the plot, signifying **low variability** in expense values across our dataset. Within this ranking, Meta had approximately the highest R&D expense values, while Tesla had the lowest. On the other hand, Meta and Google had the highest level of variability with their points, being the two most spread out vertically, while Tesla and Microsoft had the lowest variability. 
 
 ```{r}
@@ -377,10 +381,8 @@ We include two summary statistics tables from our scraping and wrangling work. T
 
 # Student that worked on this section: Alisha
 
-# ------------------------------------------------------------------------------
-# This code is for creating the summary statistics table for company stock
-# prices using the kableextra package
-# ------------------------------------------------------------------------------
+# Creating the summary statistics table for company stock prices using the 
+# kableextra package
 
 # First, summarize the stats for each company's stock price
 microsoft_summary <- microsoft_stock |>
@@ -452,10 +454,8 @@ stock_summary <- microsoft_summary |>
   full_join(tesla_summary) |>
   arrange(Company)
 
-# ------------------------------------------------------------------------------
-# This code is for creating the summary statistics table for company r&d
-# expenses using the kableextra package
-# ------------------------------------------------------------------------------
+# Creating the summary statistics table for company R&D expenses using the 
+# kableextra package
 
 # Import 10-Qs (I did this in a separate document, hence different var name)
 rd <- read.csv("data/scraped-10qs.csv")
