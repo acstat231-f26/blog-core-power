@@ -9,7 +9,9 @@ editor: visual
 Here, we attach the raw scraping scripts for the company 10Qs including the scripts for R&D values and the Item 2 section of each report for text analysis.
 
 # 10Q R&D Numbers
+
 Main student who worked on this: Alisha
+
 ```{r}
 #| label: rd
 #| eval: false
@@ -172,7 +174,9 @@ write_csv(ten_Qs_RD, "../data/scraped-10qs.csv")
 ```
 
 # Stock Price Time Series
+
 Main student who worked on this: Sally
+
 ```{r}
 #| label: time-series
 #| eval: false
@@ -257,7 +261,8 @@ write_csv(tesla_stock, "../data/tesla_stock.csv")
 ```
 
 # Text Scraping
-Main student who worked on this: Sally 
+
+Main student who worked on this: Sally
 
 Debugging: Alisha
 
