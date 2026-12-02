@@ -65,9 +65,11 @@ library(tidytext)
 #| label: import-data
 #| include: false
 
+# Student that worked on this section: Alisha
+
 # Scraping files which web scrape the R&D expenses and MD&A analysis from each 
 # 10-Q's SEC HTML site and import stock prices from yahoo for each company can 
-# be found in the same "Final Consolidated Blog Project" folder
+# be found in the "scripts" folder
 scraped_ten_Qs <- read_csv("data/scraped-10qs.csv")
 stock_price_joined <- read_csv("data/stock_price_joined.csv")
 ten_Qs_text_scraped <- read_csv("data/ten_Qs_text_scraped.csv")
@@ -93,6 +95,7 @@ for (i in companies) {
 companies <- 
   tibble(name1 = c("Apple", "Google", "Meta", "Microsoft", "Nvidia", "Tesla"),
          name2 = c("AAPL", "GOOG", "META", "MSFT", "NVDA", "TSLA"))
+
 named_ten_Qs <- scraped_ten_Qs |> left_join(companies, by = c("COMP" = "name1"))
 
 # To create accurate time series visualization elements (vertical lines for 
@@ -132,33 +135,27 @@ dated_ten_Qs <- scraped_ten_Qs |>
 stock_filing <- stock_price_joined |>
   rename(
     stock_date_filing = Date,
-    stock_price_filing = Close
-  )
+    stock_price_filing = Close)
 
 filing <- dated_ten_Qs |>
   left_join(
     stock_filing,
     by = join_by(
       COMP,
-      closest(`FIL-D` <= stock_date_filing)
-    )
-)
+      closest(`FIL-D` <= stock_date_filing)))
 
 
 stock_before <- stock_price_joined |>
   rename(
     stock_date_before = Date,
-    stock_price_before = Close
-  )
+    stock_price_before = Close)
 
 final_data <- filing |>
   left_join(
     stock_before,
     by = join_by(
       COMP,
-      closest(`FIL-D` > stock_date_before)
-    )
-  )
+      closest(`FIL-D` > stock_date_before)))
 
 # Calculating change in stock price and change in RD
 
@@ -167,9 +164,7 @@ final_data <- final_data |>
   mutate(
     stock_change = stock_price_filing - stock_price_before,
     stock_change_pct = (
-      stock_change / stock_price_before
-    ) * 100
-  )
+      stock_change / stock_price_before) * 100)
 
 # Change in RD
 final_data_changes <- final_data |>
@@ -177,8 +172,7 @@ final_data_changes <- final_data |>
   group_by(COMP) |>
   mutate(
     previous_RD = lag(RD),
-    change_RD = RD - previous_RD,
-    ) |>
+    change_RD = RD - previous_RD) |>
   ungroup()
 
 ```
@@ -187,13 +181,17 @@ final_data_changes <- final_data |>
 #| label: text-analysis-wrangling
 #| include: false
 
+# Student that worked on this section: Sally
+
 # Further wrangling to ID each 10-Q for sentiment and tf-idf analysis
 ten_Qs_text_wrangled <- ten_Qs_text_scraped |>
   mutate(id = rep(4:1, times = 6)) |>
   rename(Company = COMP)
 
 ten_Qs_text_wrangled_final <- ten_Qs_text_wrangled |>
-  mutate(document_id = glue("{ten_Qs_text_scraped$COMP} {ten_Qs_text_wrangled$id}"))
+  mutate(
+    document_id = 
+      glue("{ten_Qs_text_scraped$COMP} {ten_Qs_text_wrangled$id}"))
 ```
 
 # Findings and Results
@@ -289,8 +287,8 @@ ts_visual <- ggplot(data=stock_price_joined
              , color = "#1e5977") +
   theme_classic() +
   labs(
-    title: "Stock Time Series and 10-Q File Dates"
-  )
+    title = "Stock Time Series and 10-Q File Dates"
+  ) +
   theme(legend.position = "none")
 
 ggplotly(ts_visual, tooltip = "text")
@@ -311,8 +309,8 @@ companies <-
 
 ten_Qs_dp <- scraped_ten_Qs |>
   left_join(companies, by = c("COMP" = "name1")) |>
-  rename(Date = "REP-D"
-         , Company = "name2")
+  rename(Date = "REP-D", 
+         Company = "name2")
 
 # ggplot
 dp_visual <- ggplot(data = ten_Qs_dp
@@ -356,15 +354,12 @@ sp_visual <- ggplot(final_data_changes,
     aes(text = paste0(
       "Company: ", COMP,
       "\nChange in RD: $", change_RD,
-      "\nChange in stock price: ", round(stock_change_pct, 2), "%"
-    ))
-  ) +
+      "\nChange in stock price: ", round(stock_change_pct, 2), "%"))) +
   labs(
     title = "Change in R&D Expenses vs. Stock Price Reaction",
     x = "Change in R&D Expenses ($ in millions)",
     y = "Stock Price Change (%)",
-    color = "Company"
-  ) +
+    color = "Company") +
   scale_color_paletteer_d("MetBrewer::Archambault") +
   theme_minimal()
 
@@ -571,7 +566,7 @@ stock_summary |> kable(digits = 2
 #| label: rd-summary
 
 rd_summary |> kable(digits = 2
-                    , caption = "Company R&D Expense Summary Statistics (in millions)"
+                    , caption = "Company R&D Expense Summary Statistics (in millions of dollars)"
                     , format.args = list(big.mark = ","))
 
 ```
@@ -607,6 +602,8 @@ Thus, although there is no uniform consensus on the direction of the relationshi
 #| label: sentiment-analysis
 #| include: false
 
+# Student that worked on this section: Sally
+
 # Importing AFINN sentiment lexicon and stop_words dataset 
 afinn_lexicon <- get_sentiments("afinn")
 
@@ -636,6 +633,8 @@ ten_Qs_sentiment_analysis_2 <- ten_Qs_text_wrangled_final |>
 ```{r}
 #| label: sentiment-analysis-table
 
+# Student that worked on this section: Sally
+
 ten_Qs_sentiment_analysis_1 |> kable(digits = 3
                     , caption = "MD&A Average Sentiment Scores by Company"
                     , format.args = list(big.mark = ","))
@@ -643,6 +642,8 @@ ten_Qs_sentiment_analysis_1 |> kable(digits = 3
 
 ```{r}
 #| label: sentiment-analysis-scatterplot
+
+# Student that worked on this section: Sally
 
 # Repeating document ID process with original named 10-Qs dataset to create
 # a new dataset including both sentiment score and R&D expense by 10-Q
@@ -671,12 +672,14 @@ text_scatterplot <- ggplot(
 ggplotly(text_scatterplot)
 ```
 
-### Td-idf Analysis
+### TF-IDF Analysis
 
-In addition to a focus on sentiment, we also conducted a TD-IDF analysis, sorted by the words that appear in aggregate across all of each company’s 10-Q reports, which indexes the most relevant words for each company relative to the rest of the companies’ reports. While there are some nonsensical results in the word cloud, for example, one of Apple’s most relevant words is “asu,” there are others that are more informative, such as “iphone,” “ipad,” and interestingly, “japan” in Apple’s word cloud. The size of the word cloud can be toggled to view the whole dataset. 
+In addition to a focus on sentiment, we also conducted a TF-IDF analysis, sorted by the words that appear in aggregate across all of each company’s 10-Q reports, which indexes the most relevant words for each company relative to the rest of the companies’ reports. While there are some nonsensical results in the word cloud, for example, one of Apple’s most relevant words is “asu,” there are others that are more informative, such as “iphone,” “ipad,” and interestingly, “japan” in Apple’s word cloud. The size of the word cloud can be toggled to view the whole dataset. 
 
 ```{r, out.width="100%"}
 #| label: word-cloud-td-idf
+
+# Student that worked on this section: Alisha
 
 # Shiny app showing interactive wordcloud display for top tf-idf words in MD&A 
 # text by company
