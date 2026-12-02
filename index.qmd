@@ -602,6 +602,16 @@ ten_Qs_sentiment_analysis_2 <- ten_Qs_text_wrangled_final |>
     sentiment = mean(value))
 ```
 
+```{r}
+#| label: sentiment-analysis-table
+
+# Student that worked on this section: Sally
+
+ten_Qs_sentiment_analysis_1 |> kable(digits = 3
+                    , caption = "MD&A Average Sentiment Scores by Company"
+                    , format.args = list(big.mark = ","))
+```
+
 Second, we plotted each 10-Q’s individual sentiment score against their reported R&D expense to see if there were any observable correlations or trends. From the scatterplot, we can see that there’s **low variability in both R&D expense and sentiment score** across the four 10-Qs for each company, leading to a clustering effect by company on the plot. Looking at the broader plot, there is no company-agnostic, overarching relationship between the two variables; the points resemble a curved shape, with no indications of a correlation. However, certain patterns can be detected once we break it down by company:
 
 
@@ -619,16 +629,6 @@ Second, we plotted each 10-Q’s individual sentiment score against their report
 
 
 Thus, although there is no uniform consensus on the direction of the relationship, it seems like there has indeed often existed a correlation between sentiment score and R&D expense across the four 10-Qs; the direction just depends on the company. 
-
-```{r}
-#| label: sentiment-analysis-table
-
-# Student that worked on this section: Sally
-
-ten_Qs_sentiment_analysis_1 |> kable(digits = 3
-                    , caption = "MD&A Average Sentiment Scores by Company"
-                    , format.args = list(big.mark = ","))
-```
 
 ```{r}
 #| label: sentiment-analysis-scatterplot
