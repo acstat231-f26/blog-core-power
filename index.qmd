@@ -570,24 +570,6 @@ We conducted our sentiment analysis on each 10-Q’s MD&A section - qualitative 
 
 First, our sentiment analysis by company shows, interestingly, that five out of six companies had positive sentiment scores - the exception being Apple. This suggests that the companies in our dataset have **generally expressed positive, optimistic sentiments** during the past year in their MD&A section. Moreover, our table also shows that besides being majority positive, all of our calculated sentiment scores had lower magnitudes, with none surpassing -1 or 1. This, in turn, indicates that while most of the MD&A text across our dataset contained positive sentiments, they might’ve been expressed moderately.
 
-Second, we plotted each 10-Q’s individual sentiment score against their reported R&D expense to see if there were any observable correlations or trends. From the scatterplot, we can see that there’s **low variability in both R&D expense and sentiment score** across the four 10-Qs for each company, leading to a clustering effect by company on the plot. Looking at the broader plot, there is no company-agnostic, overarching relationship between the two variables; the points resemble a curved shape, with no indications of a correlation. However, certain patterns can be detected once we break it down by company:
-
-
-- Apple: No notable or significant relationship 
-
-- Google: A negative correlation between sentiment score and R&D expense (besides a notable outlier)
-
-- Meta: A negative correlation between sentiment score and R&D expense (besides a notable outlier)
-
-- Microsoft: A positive correlation between sentiment score and R&D expense
-
-- Nvidia: A negative correlation between sentiment score and R&D expense
-
-- Tesla: A positive correlation between sentiment score and R&D expense
-
-
-Thus, although there is no uniform consensus on the direction of the relationship, it seems like there has indeed often existed a correlation between sentiment score and R&D expense across the four 10-Qs; the direction just depends on the company. 
-
 ```{r}
 #| label: sentiment-analysis
 #| include: false
@@ -629,6 +611,24 @@ ten_Qs_sentiment_analysis_1 |> kable(digits = 3
                     , caption = "MD&A Average Sentiment Scores by Company"
                     , format.args = list(big.mark = ","))
 ```
+
+Second, we plotted each 10-Q’s individual sentiment score against their reported R&D expense to see if there were any observable correlations or trends. From the scatterplot, we can see that there’s **low variability in both R&D expense and sentiment score** across the four 10-Qs for each company, leading to a clustering effect by company on the plot. Looking at the broader plot, there is no company-agnostic, overarching relationship between the two variables; the points resemble a curved shape, with no indications of a correlation. However, certain patterns can be detected once we break it down by company:
+
+
+- Apple: No notable or significant relationship 
+
+- Google: A negative correlation between sentiment score and R&D expense (besides a notable outlier)
+
+- Meta: A negative correlation between sentiment score and R&D expense (besides a notable outlier)
+
+- Microsoft: A positive correlation between sentiment score and R&D expense
+
+- Nvidia: A negative correlation between sentiment score and R&D expense
+
+- Tesla: A positive correlation between sentiment score and R&D expense
+
+
+Thus, although there is no uniform consensus on the direction of the relationship, it seems like there has indeed often existed a correlation between sentiment score and R&D expense across the four 10-Qs; the direction just depends on the company. 
 
 ```{r}
 #| label: sentiment-analysis-scatterplot
