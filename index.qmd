@@ -202,7 +202,196 @@ ten_Qs_text_wrangled_final <- ten_Qs_text_wrangled |>
 
 ## Part 1. Looking at the Numbers
 
-We include a faceted graph showing the stock time series for the six companies we want to examine over the period 2025-03-01 to 2026-11-01. This encapsulates all the 10-Q reports in our dataset. Hovering over the line indicates the end-of-day stock price for that company, and hovering over a point on a report day will display the report date and R&D expense (in millions of dollars) for that report. The vertical lines indicate the filing dates of the four 10-Qs examined in our project. Broadly speaking, there is **no uniform pattern** observable in the absolute price values both over the timeframe and following 10-Q filing dates, so we opted to conduct deeper analysis next. 
+We include two summary statistics tables from our scraping and wrangling work. From these two tables, we find that there is significant variation in the price level and volatility of the stock price for each company across our time frame, as can be seen by the notable standard deviation values and differences in min/max prices. Comparatively, we can observe less variation in R&D expenses considering the range to be tighter around the median for the majority of our companies. This makes sense in the context of our dataset, as we only have four R&D expense values for each company. 
+
+```{r}
+#| label: summary-statistics-table-wrangling
+#| include: false
+
+# Student that worked on this section: Alisha
+
+# Creating the summary statistics table for company stock prices using the 
+# kableextra package
+
+# First, summarize the stats for each company's stock price
+microsoft_summary <- microsoft_stock |>
+  summarise(
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
+  mutate(Company = "Microsoft") |>
+  relocate(Company)
+
+alphabet_summary <- alphabet_stock |>
+  summarise(
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
+  mutate(Company = "Alphabet (Google)") |>
+  relocate(Company)
+
+meta_summary <- meta_stock |>
+  summarise(
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
+  mutate(Company = "Meta") |>
+  relocate(Company)
+
+nvidia_summary <- nvidia_stock |>
+  summarise(
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
+  mutate(Company = "Nvidia") |>
+  relocate(Company)
+
+apple_summary <- apple_stock |>
+  summarise(
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
+  mutate(Company = "Apple") |>
+  relocate(Company)
+
+tesla_summary <- tesla_stock |>
+  summarise(
+    "Mean" = mean(Close, na.rm = TRUE), 
+    "Median"= median(Close, na.rm = TRUE), 
+    "St. Dev." = sd(Close, na.rm = TRUE), 
+    "Max" = max(Close, na.rm = TRUE), 
+    "Min" = min(Close, na.rm = TRUE)) |>
+  mutate(Company = "Tesla") |>
+  relocate(Company)
+
+# Join all stock price summary tables
+stock_summary <- microsoft_summary |>
+  full_join(alphabet_summary) |>
+  full_join(meta_summary) |>
+  full_join(nvidia_summary) |>
+  full_join(apple_summary) |>
+  full_join(tesla_summary) |>
+  arrange(Company)
+
+# Creating the summary statistics table for company R&D expenses using the 
+# kableextra package
+
+# Import 10-Qs (I did this in a separate document, hence different var name)
+rd <- read.csv("data/scraped-10qs.csv")
+
+# Summarize each company's R&D separately
+microsoft_rd <- rd |>
+  filter(COMP == "Microsoft") |>
+  summarise(
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
+  mutate(Company = "Microsoft") |>
+  relocate(Company)  
+
+alphabet_rd <- rd |>
+  filter(COMP == "Google") |>
+  summarise(
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
+  mutate(Company = "Alphabet (Google)") |>
+  relocate(Company)  
+
+meta_rd <- rd |>
+  filter(COMP == "Meta") |>
+  summarise(
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
+  mutate(Company = "Meta") |>
+  relocate(Company)  
+
+nvidia_rd <- rd |>
+  filter(COMP == "Nvidia") |>
+  summarise(
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
+  mutate(Company = "Nvidia") |>
+  relocate(Company)  
+
+apple_rd <- rd |>
+  filter(COMP == "Apple") |>
+  summarise(
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
+  mutate(Company = "Apple") |>
+  relocate(Company)  
+
+tesla_rd <- rd |>
+  filter(COMP == "Tesla") |>
+  summarise(
+    "Mean" = mean(RD, na.rm = TRUE), 
+    "Median"= median(RD, na.rm = TRUE), 
+    "St. Dev." = sd(RD, na.rm = TRUE), 
+    "Max" = max(RD, na.rm = TRUE), 
+    "Min" = min(RD, na.rm = TRUE)) |>
+  mutate(Company = "Tesla") |>
+  relocate(Company)  
+
+# Join each data frame back together
+rd_summary <- microsoft_rd |>
+  full_join(alphabet_rd) |>
+  full_join(meta_rd) |>
+  full_join(nvidia_rd) |>
+  full_join(apple_rd) |>
+  full_join(tesla_rd) |>
+  arrange(Company)
+```
+
+::: {.panel-tabset}
+
+#### Stock Summary
+
+```{r}
+#| label: stock-summary
+stock_summary |> kable(digits = 2
+                       , caption = "Company Stock Price Summary Statistics (in dollars)"
+                       , format.args = list(big.mark = ","))
+```
+
+
+#### R&D Expenses Summary
+
+```{r}
+#| label: rd-summary
+
+rd_summary |> kable(digits = 2
+                    , caption = "Company R&D Expense Summary Statistics (in millions of dollars)"
+                    , format.args = list(big.mark = ","))
+
+```
+
+:::
+
+From these preliminary summary statistics, we next created a faceted graph showing the stock time series for our six companies over the period 2025-03-01 to 2026-11-01. This encapsulates all the 10-Q reports in our dataset. Hovering over the line indicates the end-of-day stock price for that company, and hovering over a point on a report day will display the report date and R&D expense (in millions of dollars) for that report. The vertical lines indicate the filing dates of the four 10-Qs examined in our project. Broadly speaking, there is **no uniform pattern** observable in the absolute price values both over the timeframe and following 10-Q filing dates, so we opted to conduct deeper analysis next. 
 
 ```{r}
 #| label: time-series
@@ -374,198 +563,6 @@ sp_visual <- ggplot(final_data_changes,
 ggplotly(sp_visual, tooltip = "text")
 
 ```
-
-### Tables
-
-We include two summary statistics tables from our scraping and wrangling work. These two tables largely confirm our previous findings. There is significant variation in the price level and volatility of the stock price for each company across our time frame, as can be seen by the notable standard deviation values and differences in min/max prices. Comparatively, we can observe less variation in R&D expenses considering the range to be tighter around the median for the majority of our companies. This makes sense in the context of our dataset, as we only have four R&D expense values for each company. 
-
-```{r}
-#| label: summary-statistics-table-wrangling
-#| include: false
-
-# Student that worked on this section: Alisha
-
-# Creating the summary statistics table for company stock prices using the 
-# kableextra package
-
-# First, summarize the stats for each company's stock price
-microsoft_summary <- microsoft_stock |>
-  summarise(
-    "Mean" = mean(Close, na.rm = TRUE), 
-    "Median"= median(Close, na.rm = TRUE), 
-    "St. Dev." = sd(Close, na.rm = TRUE), 
-    "Max" = max(Close, na.rm = TRUE), 
-    "Min" = min(Close, na.rm = TRUE)) |>
-  mutate(Company = "Microsoft") |>
-  relocate(Company)
-
-alphabet_summary <- alphabet_stock |>
-  summarise(
-    "Mean" = mean(Close, na.rm = TRUE), 
-    "Median"= median(Close, na.rm = TRUE), 
-    "St. Dev." = sd(Close, na.rm = TRUE), 
-    "Max" = max(Close, na.rm = TRUE), 
-    "Min" = min(Close, na.rm = TRUE)) |>
-  mutate(Company = "Alphabet (Google)") |>
-  relocate(Company)
-
-meta_summary <- meta_stock |>
-  summarise(
-    "Mean" = mean(Close, na.rm = TRUE), 
-    "Median"= median(Close, na.rm = TRUE), 
-    "St. Dev." = sd(Close, na.rm = TRUE), 
-    "Max" = max(Close, na.rm = TRUE), 
-    "Min" = min(Close, na.rm = TRUE)) |>
-  mutate(Company = "Meta") |>
-  relocate(Company)
-
-nvidia_summary <- nvidia_stock |>
-  summarise(
-    "Mean" = mean(Close, na.rm = TRUE), 
-    "Median"= median(Close, na.rm = TRUE), 
-    "St. Dev." = sd(Close, na.rm = TRUE), 
-    "Max" = max(Close, na.rm = TRUE), 
-    "Min" = min(Close, na.rm = TRUE)) |>
-  mutate(Company = "Nvidia") |>
-  relocate(Company)
-
-apple_summary <- apple_stock |>
-  summarise(
-    "Mean" = mean(Close, na.rm = TRUE), 
-    "Median"= median(Close, na.rm = TRUE), 
-    "St. Dev." = sd(Close, na.rm = TRUE), 
-    "Max" = max(Close, na.rm = TRUE), 
-    "Min" = min(Close, na.rm = TRUE)) |>
-  mutate(Company = "Apple") |>
-  relocate(Company)
-
-tesla_summary <- tesla_stock |>
-  summarise(
-    "Mean" = mean(Close, na.rm = TRUE), 
-    "Median"= median(Close, na.rm = TRUE), 
-    "St. Dev." = sd(Close, na.rm = TRUE), 
-    "Max" = max(Close, na.rm = TRUE), 
-    "Min" = min(Close, na.rm = TRUE)) |>
-  mutate(Company = "Tesla") |>
-  relocate(Company)
-
-# Join all stock price summary tables
-stock_summary <- microsoft_summary |>
-  full_join(alphabet_summary) |>
-  full_join(meta_summary) |>
-  full_join(nvidia_summary) |>
-  full_join(apple_summary) |>
-  full_join(tesla_summary) |>
-  arrange(Company)
-
-# Creating the summary statistics table for company R&D expenses using the 
-# kableextra package
-
-# Import 10-Qs (I did this in a separate document, hence different var name)
-rd <- read.csv("data/scraped-10qs.csv")
-
-# Summarize each company's R&D separately
-microsoft_rd <- rd |>
-  filter(COMP == "Microsoft") |>
-  summarise(
-    "Mean" = mean(RD, na.rm = TRUE), 
-    "Median"= median(RD, na.rm = TRUE), 
-    "St. Dev." = sd(RD, na.rm = TRUE), 
-    "Max" = max(RD, na.rm = TRUE), 
-    "Min" = min(RD, na.rm = TRUE)) |>
-  mutate(Company = "Microsoft") |>
-  relocate(Company)  
-
-alphabet_rd <- rd |>
-  filter(COMP == "Google") |>
-  summarise(
-    "Mean" = mean(RD, na.rm = TRUE), 
-    "Median"= median(RD, na.rm = TRUE), 
-    "St. Dev." = sd(RD, na.rm = TRUE), 
-    "Max" = max(RD, na.rm = TRUE), 
-    "Min" = min(RD, na.rm = TRUE)) |>
-  mutate(Company = "Alphabet (Google)") |>
-  relocate(Company)  
-
-meta_rd <- rd |>
-  filter(COMP == "Meta") |>
-  summarise(
-    "Mean" = mean(RD, na.rm = TRUE), 
-    "Median"= median(RD, na.rm = TRUE), 
-    "St. Dev." = sd(RD, na.rm = TRUE), 
-    "Max" = max(RD, na.rm = TRUE), 
-    "Min" = min(RD, na.rm = TRUE)) |>
-  mutate(Company = "Meta") |>
-  relocate(Company)  
-
-nvidia_rd <- rd |>
-  filter(COMP == "Nvidia") |>
-  summarise(
-    "Mean" = mean(RD, na.rm = TRUE), 
-    "Median"= median(RD, na.rm = TRUE), 
-    "St. Dev." = sd(RD, na.rm = TRUE), 
-    "Max" = max(RD, na.rm = TRUE), 
-    "Min" = min(RD, na.rm = TRUE)) |>
-  mutate(Company = "Nvidia") |>
-  relocate(Company)  
-
-apple_rd <- rd |>
-  filter(COMP == "Apple") |>
-  summarise(
-    "Mean" = mean(RD, na.rm = TRUE), 
-    "Median"= median(RD, na.rm = TRUE), 
-    "St. Dev." = sd(RD, na.rm = TRUE), 
-    "Max" = max(RD, na.rm = TRUE), 
-    "Min" = min(RD, na.rm = TRUE)) |>
-  mutate(Company = "Apple") |>
-  relocate(Company)  
-
-tesla_rd <- rd |>
-  filter(COMP == "Tesla") |>
-  summarise(
-    "Mean" = mean(RD, na.rm = TRUE), 
-    "Median"= median(RD, na.rm = TRUE), 
-    "St. Dev." = sd(RD, na.rm = TRUE), 
-    "Max" = max(RD, na.rm = TRUE), 
-    "Min" = min(RD, na.rm = TRUE)) |>
-  mutate(Company = "Tesla") |>
-  relocate(Company)  
-
-# Join each data frame back together
-rd_summary <- microsoft_rd |>
-  full_join(alphabet_rd) |>
-  full_join(meta_rd) |>
-  full_join(nvidia_rd) |>
-  full_join(apple_rd) |>
-  full_join(tesla_rd) |>
-  arrange(Company)
-
-```
-
-::: {.panel-tabset}
-
-#### Stock Summary
-
-```{r}
-#| label: stock-summary
-stock_summary |> kable(digits = 2
-                       , caption = "Company Stock Price Summary Statistics (in dollars)"
-                       , format.args = list(big.mark = ","))
-```
-
-
-#### R&D Expenses Summary
-
-```{r}
-#| label: rd-summary
-
-rd_summary |> kable(digits = 2
-                    , caption = "Company R&D Expense Summary Statistics (in millions of dollars)"
-                    , format.args = list(big.mark = ","))
-
-```
-
-:::
 
 ## Part 2. Looking at the Text
 
