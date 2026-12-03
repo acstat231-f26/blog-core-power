@@ -10,6 +10,37 @@ bibliography: bib/library.bib
 nocite: '@*'
 css: styles.css
 ---
+
+# Contributors
+:::{layout-ncol=3}
+:::{.left}
+![](images/alisha.png)
+
+:::{style="text-align: center;"}
+**Alisha Xu**
+:::
+:::
+
+
+:::{.middle}
+![](images/belyse.png)
+
+:::{style="text-align: center;"}
+**Belyse Munezero**
+:::
+:::
+
+
+:::{.right}
+![](images/sally.png)
+
+:::{style="text-align: center;"}
+**Sally Jang**
+:::
+:::
+
+:::
+
 # Introduction
 For our blog project, we examined the significance of Research & Development (R&D) investment in large, publicly traded technology companies. Namely, the Magnificent 7 companies: Amazon, Apple, Google, Meta, Microsoft, Nvidia, and Tesla. 
 
